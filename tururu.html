@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorpresa</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+color:white;
+font-family:Arial;
+text-align:center;
+overflow:hidden;
+}
+
+h1{
+font-size:50px;
+color:#ff4d6d;
+}
+
+p{
+font-size:22px;
+}
+
+.heart{
+position:absolute;
+color:red;
+animation: subir 5s linear infinite;
+}
+
+@keyframes subir{
+0%{transform:translateY(0); opacity:1;}
+100%{transform:translateY(-800px); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div>
+<h1>💖 Sorpresa 💖</h1>
+<p>Eres alguien muy especial ✨</p>
+<p>Gracias por estar en mi vida ❤️</p>
+</div>
+
+<script>
+
+function crearCorazon(){
+
+const heart = document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="❤";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
